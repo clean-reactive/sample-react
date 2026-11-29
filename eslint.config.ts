@@ -48,6 +48,7 @@ export default tseslint.config(
             "msw/**",
             "vitest/**",
             "react-dom/**",
+            "storybook/**",
             "**/utils/testing",
           ],
         },
@@ -55,7 +56,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["**/*.spec.ts", "**/*.spec.tsx"],
+    files: ["**/*.spec.ts", "**/*.spec.tsx", ".storybook/**"],
     rules: {
       "import/no-internal-modules": "off",
     },
