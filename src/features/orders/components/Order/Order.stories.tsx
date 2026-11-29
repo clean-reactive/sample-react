@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { makeItemEntityId } from "../../repositories";
+import { makeItemEntityId, makeOrderEntityId } from "../../repositories";
+import { OrderItemStub } from "../OrderItem/OrderItem.mock";
 import type { Presenter } from "./Order.types";
-import { OrderView } from "./OrderView";
+import { OrderIsolate } from "./Order.isolate";
 
 const presenter: Presenter = {
   hasOrder: true,
@@ -14,35 +15,30 @@ const presenter: Presenter = {
 };
 
 const meta = {
-  title: "Orders/OrderView",
-  component: OrderView,
+  title: "Orders/Order",
+  component: OrderIsolate,
   args: {
+    orderId: makeOrderEntityId("1"),
     presenter,
     controller: { deleteOrderButtonClicked: fn() },
+    OrderItem: OrderItemStub,
   },
-  // Item rows are placeholders, one per presenter itemId; OrderItem is reviewed
-  // in its own stories.
-  render: ({ presenter, controller }) => (
-    <div className="w-140 max-w-full">
-      <OrderView presenter={presenter} controller={controller}>
-        {presenter.itemIds.map((itemId) => (
-          <div
-            key={itemId}
-            className="px-4 py-2 rounded-lg border border-dashed border-base-content/30 text-xs text-base-content/50"
-          >
-            OrderItem itemId={itemId}
-          </div>
-        ))}
-      </OrderView>
-    </div>
-  ),
-} satisfies Meta<typeof OrderView>;
+  argTypes: {
+    OrderItem: { control: false },
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-140 max-w-full">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof OrderIsolate>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Order with several items. */
 export const MultipleItems: Story = {};
 
 /** Summary label uses the singular form. */

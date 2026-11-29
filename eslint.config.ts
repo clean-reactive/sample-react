@@ -56,7 +56,14 @@ export default tseslint.config(
     },
   },
   {
-    files: ["**/*.spec.ts", "**/*.spec.tsx", ".storybook/**"],
+    files: [
+      "**/*.spec.ts",
+      "**/*.spec.tsx",
+      "**/*.stories.tsx",
+      "**/*.mock.tsx",
+      "**/*.isolate.tsx",
+      ".storybook/**",
+    ],
     rules: {
       "import/no-internal-modules": "off",
     },
