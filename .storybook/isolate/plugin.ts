@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 
@@ -48,8 +48,9 @@ const isolate = (code: string) => {
 };
 
 /**
- * Storybook-only Vite plugin. Inside `X.isolate.tsx`, an import of the sibling
- * component module `X.tsx` resolves to an isolated copy of it, whose imported
+ * Storybook-only Vite plugin. Inside `X.isolate.tsx`, an import that resolves to
+ * a component module named `X.tsx` (e.g. `../X` from a `stories/` folder)
+ * resolves to an isolated copy of it, whose imported
  * hooks and components are taken from the nearest <Isolate mocks>. The real
  * module and all its other importers are unchanged.
  */
@@ -62,8 +63,8 @@ export const isolatePlugin = (): Plugin => ({
     if (!match) return null;
     const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
     if (!resolved || resolved.external) return null;
-    const sibling = join(dirname(cleanId(importer)), `${match[1]}.tsx`);
-    return cleanId(resolved.id) === sibling ? sibling + SUFFIX : null;
+    const target = cleanId(resolved.id);
+    return basename(target) === `${match[1]}.tsx` ? target + SUFFIX : null;
   },
   load(id) {
     if (!id.endsWith(SUFFIX)) return null;

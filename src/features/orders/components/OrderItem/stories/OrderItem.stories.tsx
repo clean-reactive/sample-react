@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
-import { makeItemEntityId, makeOrderEntityId } from "../../repositories";
-import type { Presenter } from "./OrderItem.types";
+import { makeItemEntityId, makeOrderEntityId } from "../../../repositories";
+import type { Presenter } from "../OrderItem.types";
 import { OrderItemIsolate } from "./OrderItem.isolate";
 
 const presenter: Presenter = {

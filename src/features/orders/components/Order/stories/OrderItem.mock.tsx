@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import type { ItemEntityId, OrderEntityId } from "../../repositories";
+import type { ItemEntityId, OrderEntityId } from "../../../repositories";
 
 /** Stand-in for OrderItem in isolated parents: renders its identity props only. */
 export const OrderItemStub: FC<{ orderId: OrderEntityId; itemId: ItemEntityId }> = ({

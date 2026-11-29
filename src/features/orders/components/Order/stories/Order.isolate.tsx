@@ -1,10 +1,10 @@
 import type { ComponentProps, ComponentType, FC } from "react";
-import { Isolate } from "../../../../../.storybook/isolate/runtime";
-import type { OrderItem } from "../OrderItem";
-import type { Controller, Presenter } from "./Order.types";
+import { Isolate } from "../../../../../../.storybook/isolate/runtime";
+import type { OrderItem } from "../../OrderItem";
+import type { Controller, Presenter } from "../Order.types";
 // In Storybook this resolves to an isolated copy of Order (see .storybook/isolate).
-import { Order } from "./Order";
-import type { OrderEntityId } from "../../repositories";
+import { Order } from "../Order";
+import type { OrderEntityId } from "../../../repositories";
 
 export type OrderIsolateProps = {
   orderId: OrderEntityId;

@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createContext, useContext, type FC } from "react";
 import { fn } from "storybook/test";
-import { makeItemEntityId, makeOrderEntityId } from "../../repositories";
-import { OrderItemIsolate } from "../OrderItem/OrderItem.isolate";
+import { makeItemEntityId, makeOrderEntityId } from "../../../repositories";
+import { OrderItemIsolate } from "../../OrderItem/stories/OrderItem.isolate";
 import type {
   Controller as OrderItemController,
   OrderItemParams,
   Presenter as OrderItemPresenter,
-} from "../OrderItem/OrderItem.types";
+} from "../../OrderItem/OrderItem.types";
 import { OrderIsolate, type OrderIsolateProps } from "./Order.isolate";
 
 type StoryArgs = Omit<OrderIsolateProps, "OrderItem"> & {

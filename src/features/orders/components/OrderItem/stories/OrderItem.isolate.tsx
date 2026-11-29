@@ -1,8 +1,8 @@
 import type { FC } from "react";
-import { Isolate } from "../../../../../.storybook/isolate/runtime";
-import type { Controller, OrderItemParams, Presenter } from "./OrderItem.types";
+import { Isolate } from "../../../../../../.storybook/isolate/runtime";
+import type { Controller, OrderItemParams, Presenter } from "../OrderItem.types";
 // In Storybook this resolves to an isolated copy of OrderItem (see .storybook/isolate).
-import { OrderItem } from "./OrderItem";
+import { OrderItem } from "../OrderItem";
 
 export type OrderItemIsolateProps = OrderItemParams & {
   presenter: Presenter;
