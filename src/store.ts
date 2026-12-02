@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
-// eslint-disable-next-line import/no-internal-modules
+// eslint-disable-next-line import-x/no-internal-modules
 import { ordersRepository } from "./features/orders/repositories";
-// eslint-disable-next-line import/no-internal-modules
+// eslint-disable-next-line import-x/no-internal-modules
 import { ordersPresentationSlice } from "./features/orders/stores";
 
 export const makeStore = () => {

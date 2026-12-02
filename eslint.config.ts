@@ -4,9 +4,8 @@ import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import { reactRefresh } from "eslint-plugin-react-refresh";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- NOTE(harunou): add typecheck once a type declarations is implemented
-// @ts-ignore
-import importPlugin from "eslint-plugin-import";
+import { importX } from "eslint-plugin-import-x";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
@@ -15,8 +14,8 @@ export default tseslint.config(
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
-      importPlugin.flatConfigs.recommended,
-      importPlugin.flatConfigs.typescript,
+      importX.flatConfigs.recommended,
+      importX.flatConfigs.typescript,
     ],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
@@ -24,9 +23,7 @@ export default tseslint.config(
       globals: globals.browser,
     },
     settings: {
-      "import/resolver": {
-        typescript: true,
-      },
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
     },
     plugins: {
       "react-hooks": reactHooks,
@@ -38,8 +35,10 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       "@typescript-eslint/consistent-type-imports": "error",
       "@typescript-eslint/no-import-type-side-effects": "error",
-      "import/no-named-as-default-member": "off",
-      "import/no-internal-modules": [
+      // NOTE: TypeScript already checks default imports, e.g. `import React from "react"`
+      "import-x/default": "off",
+      "import-x/no-named-as-default-member": "off",
+      "import-x/no-internal-modules": [
         "error",
         {
           allow: [
@@ -65,13 +64,13 @@ export default tseslint.config(
       ".storybook/**",
     ],
     rules: {
-      "import/no-internal-modules": "off",
+      "import-x/no-internal-modules": "off",
     },
   },
   {
     files: ["e2e/**/*.ts"],
     rules: {
-      "import/no-internal-modules": "off",
+      "import-x/no-internal-modules": "off",
       "react-hooks/rules-of-hooks": "off",
       "no-empty-pattern": "off",
     },
