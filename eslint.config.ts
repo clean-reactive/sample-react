@@ -2,10 +2,8 @@
 import storybook from "eslint-plugin-storybook";
 import js from "@eslint/js";
 import globals from "globals";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- NOTE(harunou): add typecheck once a type declarations is implemented
-// @ts-ignore
 import reactHooks from "eslint-plugin-react-hooks";
-import reactRefresh from "eslint-plugin-react-refresh";
+import { reactRefresh } from "eslint-plugin-react-refresh";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- NOTE(harunou): add typecheck once a type declarations is implemented
 // @ts-ignore
 import importPlugin from "eslint-plugin-import";
@@ -32,7 +30,7 @@ export default tseslint.config(
     },
     plugins: {
       "react-hooks": reactHooks,
-      "react-refresh": reactRefresh,
+      "react-refresh": reactRefresh.plugin,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
