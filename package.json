@@ -27,7 +27,7 @@
     "test:lint": "eslint --format=codeframe --max-warnings=0 ./",
     "deps:graph": "depcruise --config ./dependency-cruiser.config.cjs ./src --include-only '^src' --exclude '(.factory|test(s?)|spec(s?)|types|utils)' --collapse 5  --output-type dot | dot -T svg > ./dependency-graph.svg",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "storybook:build": "storybook build"
   },
   "dependencies": {
     "@esfx/async-deferred": "^1.0.0",

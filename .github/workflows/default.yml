@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npm run build-storybook
+      - run: npm run storybook:build
         env:
           STORYBOOK_DISABLE_TELEMETRY: 1
 
