@@ -5,5 +5,6 @@ export default defineConfig({
     ...configDefaults,
     environment: "jsdom",
     setupFiles: "./src/setupTests.ts",
+    exclude: [...configDefaults.exclude, "e2e/**", ".features-gen/**"],
   },
 });
