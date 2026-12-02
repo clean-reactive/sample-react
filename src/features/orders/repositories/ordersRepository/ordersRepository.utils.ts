@@ -1,6 +1,7 @@
 import type { OrderEntityId, ItemEntityId } from "./ordersRepository.types";
 
 export const ordersTag = "Orders" as const;
+export const ordersGatewayName = "orders" as const;
 
 export const getOrdersEndpointName = "getOrders" as const;
 export const deleteOrderCacheKey = "deleteOrder" as const;
