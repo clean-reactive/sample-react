@@ -50,7 +50,7 @@ export const Orders: FC = memo(() => {
         <div className="text-xs text-base-content/40 uppercase tracking-widest mb-2">Resource</div>
         <div className="flex items-center justify-between">
           <OrdersResourcePicker />
-          <div className={`badge gap-1 ${statusBadgeType}`}>
+          <div className={`badge gap-1 ${statusBadgeType}`} role="status">
             {isProcessing && <span className="loading loading-spinner loading-xs" />}
             {statusLabel}
           </div>

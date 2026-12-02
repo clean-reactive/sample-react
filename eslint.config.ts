@@ -68,4 +68,12 @@ export default tseslint.config(
       "import/no-internal-modules": "off",
     },
   },
+  {
+    files: ["e2e/**/*.ts"],
+    rules: {
+      "import/no-internal-modules": "off",
+      "react-hooks/rules-of-hooks": "off",
+      "no-empty-pattern": "off",
+    },
+  },
 );
