@@ -1,3 +1,5 @@
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+import storybook from "eslint-plugin-storybook";
 import js from "@eslint/js";
 import globals from "globals";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- NOTE(harunou): add typecheck once a type declarations is implemented
@@ -76,4 +78,5 @@ export default tseslint.config(
       "no-empty-pattern": "off",
     },
   },
+  storybook.configs["flat/recommended"],
 );
