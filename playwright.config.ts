@@ -6,7 +6,7 @@ const port = 5179;
 /** BDD features run against the real frontend, with services answered through the service bridge. */
 const testDir = defineBddConfig({
   features: "e2e/features/*.feature",
-  steps: "e2e/steps/*.steps.ts",
+  steps: ["e2e/steps/*.steps.ts", "e2e/support/fixtures.ts"],
 });
 
 export default defineConfig({
