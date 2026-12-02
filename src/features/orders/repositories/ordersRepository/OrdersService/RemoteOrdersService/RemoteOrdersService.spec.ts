@@ -15,7 +15,7 @@ interface LocalTestContext {
 describe(`${makeRemoteOrdersService.name}`, () => {
   beforeAll(() => {
     server.listen({
-      onUnhandledRequest: "error",
+      onUnhandledFrame: "error",
     });
   });
   beforeEach<LocalTestContext>((context) => {
