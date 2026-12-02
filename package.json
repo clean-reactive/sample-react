@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@esfx/async-deferred": "^1.0.0",
-    "@eslint/js": "^9.17.0",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@reduxjs/toolkit": "^2.16.0",
     "@storybook/react-vite": "^11.0.1",
@@ -45,7 +45,7 @@
     "@vitejs/plugin-react-swc": "^4.3.3",
     "daisyui": "^5.8.3",
     "dependency-cruiser": "^16.10.4",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "eslint-formatter-codeframe": "^7.32.2",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import-x": "^4.18.1",
