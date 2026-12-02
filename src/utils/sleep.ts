@@ -16,7 +16,6 @@ const sleepWithScheduler = async (ms: number): Promise<void> => {
 
   if ("scheduler" in window) {
     while (performance.now() - start < ms) {
-      // @ts-expect-error - scheduler API is not yet in TypeScript types
       await scheduler.yield();
     }
   } else {
