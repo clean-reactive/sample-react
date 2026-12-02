@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { makeItemEntityId, makeOrderEntityId } from "../../../repositories";
 import { OrderItemStub } from "./OrderItem.mock";
@@ -14,7 +14,7 @@ const presenter: Presenter = {
   isDeleteOrderButtonDisabled: false,
 };
 
-const meta = {
+const meta = preview.meta({
   title: "Orders/Order",
   component: OrderIsolate,
   args: {
@@ -33,26 +33,22 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof OrderIsolate>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const MultipleItems: Story = {};
+export const MultipleItems = meta.story();
 
 /** Summary label uses the singular form. */
-export const SingleItem: Story = {
+export const SingleItem = meta.story({
   args: { presenter: { ...presenter, itemIds: [makeItemEntityId("1")], summaryLabel: "1 item" } },
-};
+});
 
 /** Order without items: "0 items" and an empty list. */
-export const NoItems: Story = {
+export const NoItems = meta.story({
   args: { presenter: { ...presenter, itemIds: [], summaryLabel: "0 items" } },
-};
+});
 
 /** Long identifiers in the header. */
-export const LongValues: Story = {
+export const LongValues = meta.story({
   args: {
     presenter: {
       ...presenter,
@@ -60,15 +56,15 @@ export const LongValues: Story = {
       userId: "user-0123456789-abcdefghijklmnopqrstuvwxyz",
     },
   },
-};
+});
 
 /** A delete is pending: the Delete Order button is disabled. */
-export const DeleteInProgress: Story = {
+export const DeleteInProgress = meta.story({
   args: { presenter: { ...presenter, isDeleteOrderButtonDisabled: true } },
-};
+});
 
 /** Order is unavailable (not loaded yet or deleted): renders nothing. */
-export const NotFound: Story = {
+export const NotFound = meta.story({
   args: {
     presenter: {
       hasOrder: false,
@@ -79,4 +75,4 @@ export const NotFound: Story = {
       isDeleteOrderButtonDisabled: false,
     },
   },
-};
+});

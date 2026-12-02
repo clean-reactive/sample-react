@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { makeItemEntityId, makeOrderEntityId } from "../../../repositories";
 import type { Presenter } from "../OrderItem.types";
@@ -12,7 +12,7 @@ const presenter: Presenter = {
   isDeleteItemButtonDisabled: false,
 };
 
-const meta = {
+const meta = preview.meta({
   title: "Orders/OrderItem",
   component: OrderItemIsolate,
   args: {
@@ -28,20 +28,16 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof OrderItemIsolate>;
+});
 
-export default meta;
+export const Default = meta.story();
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const LargeQuantity: Story = {
+export const LargeQuantity = meta.story({
   args: { presenter: { ...presenter, quantity: 99999 } },
-};
+});
 
 /** Long identifiers wrap within the row. */
-export const LongValues: Story = {
+export const LongValues = meta.story({
   args: {
     presenter: {
       ...presenter,
@@ -49,15 +45,15 @@ export const LongValues: Story = {
       productId: "product-0123456789-abcdefghijklmnopqrstuvwxyz",
     },
   },
-};
+});
 
 /** The item or its order is being deleted: the Delete Item button is disabled. */
-export const DeleteInProgress: Story = {
+export const DeleteInProgress = meta.story({
   args: { presenter: { ...presenter, isDeleteItemButtonDisabled: true } },
-};
+});
 
 /** Item is unavailable: renders nothing. */
-export const NotFound: Story = {
+export const NotFound = meta.story({
   args: {
     presenter: {
       hasItem: false,
@@ -67,4 +63,4 @@ export const NotFound: Story = {
       isDeleteItemButtonDisabled: false,
     },
   },
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { createContext, useContext, type FC } from "react";
 import { fn } from "storybook/test";
 import { makeItemEntityId, makeOrderEntityId } from "../../../repositories";
@@ -45,7 +45,7 @@ const IsolatedOrderItem: FC<OrderItemParams> = (props) => {
  * Order with its OrderItem rows rendered as isolated OrderItems. Rows come from
  * `presenter.itemIds`; each row's data comes from `orderItems` (editable in Controls).
  */
-const meta = {
+const meta = preview.type<{ args: StoryArgs }>().meta({
   title: "Orders/Order/With Items",
   args: {
     orderId: makeOrderEntityId("1"),
@@ -95,10 +95,6 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<StoryArgs>;
+});
 
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();

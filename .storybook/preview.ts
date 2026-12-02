@@ -1,10 +1,9 @@
-import type { Preview } from "@storybook/react-vite";
+import { definePreview } from "@storybook/react-vite";
 import "../src/main.css";
 
-const preview: Preview = {
+export default definePreview({
+  addons: [],
   parameters: {
     layout: "padded",
   },
-};
-
-export default preview;
+});

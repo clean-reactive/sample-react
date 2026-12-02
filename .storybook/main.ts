@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import type { StorybookConfig } from "@storybook/react-vite";
+import { defineMain } from "@storybook/react-vite/node";
 import { mergeConfig } from "vite";
 import { isolatePlugin } from "./isolate/plugin.ts";
 
@@ -8,10 +8,8 @@ const stories = process.env.STORIES
   ? process.env.STORIES.split(",").map((path) => resolve(path.trim()))
   : ["../src/**/*.stories.@(ts|tsx)"];
 
-const config: StorybookConfig = {
+export default defineMain({
   stories,
   framework: "@storybook/react-vite",
   viteFinal: (viteConfig) => mergeConfig(viteConfig, { plugins: [isolatePlugin()] }),
-};
-
-export default config;
+});
