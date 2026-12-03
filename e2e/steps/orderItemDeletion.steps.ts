@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { Deferred } from "@esfx/async-deferred";
 import type { DataTable } from "playwright-bdd";
 import type { OrderEntity } from "../../src/features/orders/repositories/ordersRepository/ordersRepository.types";
@@ -9,7 +9,19 @@ import {
 } from "../../src/features/orders/repositories/ordersRepository/ordersRepository.utils";
 import { itemEntityFactory, orderEntityFactory } from "../../src/features/orders/utils/testing";
 import { answerOrdersService, Given, removeItem, Then, When } from "../support/fixtures";
-import { deleteItem, expectOrderItems } from "../support/ordersPage";
+import {
+  deleteItemButtonTestId,
+  orderIdTestId,
+  orderItemIdTestId,
+  orderItemsToggleTestId,
+  orderItemTestId,
+  orderTestId,
+} from "../../src/features/orders/testIds";
+
+const orderCard = (page: Page, orderId: string) =>
+  page.getByTestId(orderTestId).filter({
+    has: page.getByTestId(orderIdTestId).and(page.getByText(orderId, { exact: true })),
+  });
 
 Given("the following order items exist:", ({ serviceBridge, orders }, table: DataTable) => {
   const existing = new Map<string, OrderEntity>();
@@ -49,7 +61,15 @@ Given("deleting an item takes a while", ({ serviceBridge, orders }) => {
 When(
   "I delete item {string} from order {string}",
   async ({ page }, itemId: string, orderId: string) => {
-    await deleteItem(page, orderId, itemId);
+    const card = orderCard(page, orderId);
+    const item = card.getByTestId(orderItemTestId).filter({
+      has: page.getByTestId(orderItemIdTestId).and(page.getByText(itemId, { exact: true })),
+    });
+    // The items are collapsed until the user opens the order's item list
+    if (!(await item.isVisible())) {
+      await card.getByTestId(orderItemsToggleTestId).click();
+    }
+    await item.getByTestId(deleteItemButtonTestId).click();
   },
 );
 
@@ -63,5 +83,6 @@ Then(
 );
 
 Then("order {string} has items {string}", async ({ page }, orderId: string, itemIds: string) => {
-  await expectOrderItems(page, orderId, itemIds);
+  const expectedItemIds = itemIds.split(",").map((itemId) => itemId.trim());
+  await expect(orderCard(page, orderId).getByTestId(orderItemIdTestId)).toHaveText(expectedItemIds);
 });

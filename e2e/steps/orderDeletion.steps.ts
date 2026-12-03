@@ -7,8 +7,18 @@ import {
   ordersGatewayName,
 } from "../../src/features/orders/repositories/ordersRepository/ordersRepository.utils";
 import { itemEntityFactory, orderEntityFactory } from "../../src/features/orders/utils/testing";
+import {
+  deleteOrderButtonTestId,
+  orderIdTestId,
+  orderTestId,
+} from "../../src/features/orders/testIds";
 import { answerOrdersService, Given, removeOrder, Then, When } from "../support/fixtures";
-import { deleteOrder, expectOrders, parseList } from "../support/ordersPage";
+
+const parseList = (list: string): string[] =>
+  list
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
 
 Given("the following orders exist:", ({ serviceBridge, orders }, table: DataTable) => {
   orders.existing = table.hashes().map((row) =>
@@ -40,7 +50,10 @@ Given("deleting an order takes a while", ({ serviceBridge, orders }) => {
 });
 
 When("I delete order {string}", async ({ page }, orderId: string) => {
-  await deleteOrder(page, orderId);
+  const card = page.getByTestId(orderTestId).filter({
+    has: page.getByTestId(orderIdTestId).and(page.getByText(orderId, { exact: true })),
+  });
+  await card.getByTestId(deleteOrderButtonTestId).click();
 });
 
 Then("order {string} is deleted", async ({ serviceBridge }, orderId: string) => {
@@ -50,5 +63,5 @@ Then("order {string} is deleted", async ({ serviceBridge }, orderId: string) => 
 });
 
 Then("I see orders {string}", async ({ page }, orderIds: string) => {
-  await expectOrders(page, orderIds);
+  await expect(page.getByTestId(orderIdTestId)).toHaveText(parseList(orderIds));
 });
