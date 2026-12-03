@@ -4,3 +4,7 @@ export const orderItemTestId = "orders-order-item-test-id";
 export const totalItemQuantityTestId = "orders-total-item-quantity-test-id";
 export const deleteOrderButtonTestId = "orders-delete-order-button-test-id";
 export const deleteItemButtonTestId = "orders-delete-item-button-test-id";
+export const ordersStatusTestId = "orders-orders-status-test-id";
+export const orderIdTestId = "orders-order-id-test-id";
+export const orderItemsToggleTestId = "orders-order-items-toggle-test-id";
+export const orderItemIdTestId = "orders-order-item-id-test-id";

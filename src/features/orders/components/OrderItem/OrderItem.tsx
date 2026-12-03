@@ -1,6 +1,6 @@
 import { memo, type FC } from "react";
 import type { OrderItemParams } from "./OrderItem.types";
-import { deleteItemButtonTestId, orderItemTestId } from "../../testIds";
+import { deleteItemButtonTestId, orderItemIdTestId, orderItemTestId } from "../../testIds";
 import { useController, usePresenter } from "./hooks";
 
 export const OrderItem: FC<OrderItemParams> = memo((props) => {
@@ -23,7 +23,9 @@ export const OrderItem: FC<OrderItemParams> = memo((props) => {
       <div className="flex flex-1 gap-6 flex-wrap">
         <div>
           <div className="text-xs text-base-content/40 uppercase tracking-wider">id</div>
-          <code className="text-sm">{presenter.itemId}</code>
+          <code className="text-sm" data-testid={orderItemIdTestId}>
+            {presenter.itemId}
+          </code>
         </div>
         <div>
           <div className="text-xs text-base-content/40 uppercase tracking-wider">product id</div>

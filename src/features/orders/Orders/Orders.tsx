@@ -2,7 +2,7 @@ import type { FC } from "react";
 import { memo } from "react";
 import { QueryStatus } from "@reduxjs/toolkit/query/react";
 import { useAppSelector } from "../../../hooks";
-import { ordersTestId } from "../testIds";
+import { ordersStatusTestId, ordersTestId } from "../testIds";
 import { Order, OrdersResourcePicker, OrdersStatistics } from "../components";
 import {
   ordersRepository,
@@ -50,7 +50,11 @@ export const Orders: FC = memo(() => {
         <div className="text-xs text-base-content/40 uppercase tracking-widest mb-2">Resource</div>
         <div className="flex items-center justify-between">
           <OrdersResourcePicker />
-          <div className={`badge gap-1 ${statusBadgeType}`} role="status">
+          <div
+            className={`badge gap-1 ${statusBadgeType}`}
+            role="status"
+            data-testid={ordersStatusTestId}
+          >
             {isProcessing && <span className="loading loading-spinner loading-xs" />}
             {statusLabel}
           </div>
