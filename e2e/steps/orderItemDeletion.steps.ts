@@ -5,10 +5,16 @@ import type { OrderEntity } from "../../src/features/orders/repositories/ordersR
 import {
   makeItemEntityId,
   makeOrderEntityId,
-  ordersGatewayName,
 } from "../../src/features/orders/repositories/ordersRepository/ordersRepository.utils";
 import { itemEntityFactory, orderEntityFactory } from "../../src/features/orders/utils/testing";
-import { answerOrdersService, Given, removeItem, Then, When } from "../support/fixtures";
+import {
+  Given,
+  ordersServiceUrl,
+  removeItem,
+  Then,
+  When,
+  type OrdersServiceRequest,
+} from "../support/fixtures";
 import {
   deleteItemButtonTestId,
   orderIdTestId,
@@ -23,7 +29,7 @@ const orderCard = (page: Page, orderId: string) =>
     has: page.getByTestId(orderIdTestId).and(page.getByText(orderId, { exact: true })),
   });
 
-Given("the following order items exist:", ({ serviceBridge, orders }, table: DataTable) => {
+Given("the following order items exist:", async ({ page, orders }, table: DataTable) => {
   const existing = new Map<string, OrderEntity>();
   for (const row of table.hashes()) {
     const order =
@@ -43,18 +49,31 @@ Given("the following order items exist:", ({ serviceBridge, orders }, table: Dat
     existing.set(row.order, order);
   }
   orders.existing = [...existing.values()];
-  answerOrdersService(serviceBridge, orders);
+
+  await page.route(ordersServiceUrl("getOrders"), (route) =>
+    route.fulfill({ json: { data: orders.existing } }),
+  );
+  await page.route(ordersServiceUrl("deleteItem"), async (route) => {
+    const request: OrdersServiceRequest<"deleteItem"> = route.request().postDataJSON();
+    const [orderId, itemId] = request.args;
+    removeItem(orders, orderId, itemId);
+    await route.fulfill({ json: {} });
+  });
 });
 
-Given("deleting an item takes a while", ({ serviceBridge, orders }) => {
-  serviceBridge.handle({
-    [ordersGatewayName]: {
-      deleteItem: async (orderId, itemId) => {
-        orders.pendingDeletion = new Deferred<void>();
-        await orders.pendingDeletion.promise;
-        removeItem(orders, orderId, itemId);
-      },
-    },
+Given("deleting an item takes a while", async ({ page, orders }) => {
+  // Added last, so it answers deleteItem instead of the immediate route above
+  await page.route(ordersServiceUrl("deleteItem"), async (route) => {
+    const request: OrdersServiceRequest<"deleteItem"> = route.request().postDataJSON();
+    const [orderId, itemId] = request.args;
+    orders.pendingDeletion = new Deferred<void>();
+    try {
+      await orders.pendingDeletion.promise;
+      removeItem(orders, orderId, itemId);
+      await route.fulfill({ json: {} });
+    } catch (error) {
+      await route.fulfill({ status: 400, json: { error: { message: (error as Error).message } } });
+    }
   });
 });
 
@@ -75,10 +94,10 @@ When(
 
 Then(
   "item {string} of order {string} is deleted",
-  async ({ serviceBridge }, itemId: string, orderId: string) => {
-    await expect
-      .poll(() => serviceBridge.calls(ordersGatewayName, "deleteItem"))
-      .toEqual([[orderId, itemId]]);
+  async ({ orders }, itemId: string, orderId: string) => {
+    const remainingItemIds = () =>
+      orders.existing.find((order) => order.id === orderId)?.itemEntities.map((item) => item.id);
+    await expect.poll(remainingItemIds).not.toContain(itemId);
   },
 );
 

@@ -1,10 +1,24 @@
 import { expect } from "@playwright/test";
 import type { Deferred } from "@esfx/async-deferred";
 import { test as base, createBdd } from "playwright-bdd";
-import type { OrderEntity } from "../../src/features/orders/repositories/ordersRepository/ordersRepository.types";
+import type {
+  OrderEntity,
+  OrdersGateway,
+} from "../../src/features/orders/repositories/ordersRepository/ordersRepository.types";
 import { ordersGatewayName } from "../../src/features/orders/repositories/ordersRepository/ordersRepository.utils";
 import { resetOrderEntitiesFactories } from "../../src/features/orders/utils/testing";
+import { serviceBridgePath } from "../../src/utils/testing/serviceBridge/serviceBridge.constants";
 import { ServiceBridge } from "./ServiceBridge";
+
+type OrdersServiceMethod = keyof OrdersGateway;
+
+/**
+ * Body of the app's bridged call to an orders service method, typed after the real
+ * gateway method, e.g. `OrdersServiceRequest<"deleteItem">` has `args: [orderId, itemId]`.
+ */
+export type OrdersServiceRequest<M extends OrdersServiceMethod> = {
+  args: Parameters<OrdersGateway[M]>;
+};
 
 /** What the scenario says about orders: which exist, and which deletion is still in progress. */
 export interface TestOrders {
@@ -43,13 +57,6 @@ export const removeItem = (orders: TestOrders, orderId: string, itemId: string):
   );
 };
 
-/** Answers the orders service from the scenario's orders; deletions take effect at once. */
-export const answerOrdersService = (serviceBridge: ServiceBridge, orders: TestOrders): void => {
-  serviceBridge.handle({
-    [ordersGatewayName]: {
-      getOrders: async () => orders.existing,
-      deleteOrder: async (orderId) => removeOrder(orders, orderId),
-      deleteItem: async (orderId, itemId) => removeItem(orders, orderId, itemId),
-    },
-  });
-};
+/** URL the app's bridged orders service posts a method call to, for `page.route()`. */
+export const ordersServiceUrl = (method: OrdersServiceMethod): string =>
+  `**/${serviceBridgePath}/${ordersGatewayName}/${method}`;
