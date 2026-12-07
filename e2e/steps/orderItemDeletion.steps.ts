@@ -101,7 +101,12 @@ Then(
   },
 );
 
-Then("order {string} has items {string}", async ({ page }, orderId: string, itemIds: string) => {
-  const expectedItemIds = itemIds.split(",").map((itemId) => itemId.trim());
-  await expect(orderCard(page, orderId).getByTestId(orderItemIdTestId)).toHaveText(expectedItemIds);
-});
+Then(
+  "order {string} (still )has items {string}",
+  async ({ page }, orderId: string, itemIds: string) => {
+    const expectedItemIds = itemIds.split(",").map((itemId) => itemId.trim());
+    await expect(orderCard(page, orderId).getByTestId(orderItemIdTestId)).toHaveText(
+      expectedItemIds,
+    );
+  },
+);
